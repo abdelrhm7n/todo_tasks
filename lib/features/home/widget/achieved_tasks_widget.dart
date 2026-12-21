@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:first_project_usama/core/constants/app_sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,11 +17,10 @@ class AchievedTasksWidget extends StatelessWidget {
     return Consumer<TasksController>(
       builder:  (context,TasksController controller, child) {
         return Container(
-          height: 70,
           width: double.infinity,
           padding: EdgeInsets.all(10),
           decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(AppSizes.r20),
               color: theme.colorScheme.primaryContainer
           ),
           child: Row(
@@ -30,9 +30,9 @@ class AchievedTasksWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('Achieved Tasks', style: theme.textTheme.titleMedium),
-                  SizedBox(height: 4),
+                  SizedBox(height: AppSizes.ph4),
                   Text(
-                    '${controller.totalDoneTasks} Out of ${controller.allTasks} Done',
+                    '${controller.totalDoneTasks} Out of ${controller.totalTask} Done',
                     style: theme.textTheme.titleSmall,
                   ),
                 ],
@@ -44,8 +44,8 @@ class AchievedTasksWidget extends StatelessWidget {
                     angle: -pi / 2,
 
                     child: SizedBox(
-                      height: 48,
-                      width: 48,
+                      height: AppSizes.ph48,
+                      width: AppSizes.pw48,
                       child: CircularProgressIndicator(
                         value:controller.percent,
                         valueColor: AlwaysStoppedAnimation(Color(0xff15b86c)),

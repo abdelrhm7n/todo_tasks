@@ -1,8 +1,17 @@
+
+import 'package:hive_ce_flutter/adapters.dart';
+part 'task_model.g.dart';
+@HiveType(typeId: 0)
 class TaskModel {
+  @HiveField(0)
   int id;
+  @HiveField(1)
   String taskName;
+  @HiveField(2)
   String taskDescription;
+  @HiveField(3)
   bool isHighPriority;
+  @HiveField(4)
   bool isDone;
 
   TaskModel({

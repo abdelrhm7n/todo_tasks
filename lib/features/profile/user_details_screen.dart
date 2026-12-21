@@ -1,3 +1,4 @@
+import 'package:first_project_usama/core/constants/app_sizes.dart';
 import 'package:first_project_usama/core/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 import '../../core/service/preferences_manger.dart';
@@ -30,7 +31,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text('User Details')),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding:  EdgeInsets.all(AppSizes.ph16),
         child: Form(
           key: _key,
           child: Column(
@@ -46,7 +47,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                   return null;
                 },
               ),
-              SizedBox(height: 20),
+              SizedBox(height: AppSizes.ph20),
               CustomTextFormField(
                 controller: motivationQuoteController,
                 hintText: 'One task at a time. One step closer.',
@@ -73,11 +74,11 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xff15B86C),
                   foregroundColor: Color(0xffFFFCFC),
-                  fixedSize: Size(MediaQuery.of(context).size.width, 40),
+                  fixedSize: Size(MediaQuery.of(context).size.width, AppSizes.h40),
                 ),
                 child: Text(
                   'Save Changes',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: AppSizes.sp14, fontWeight: FontWeight.w500),
                 ),
               ),
             ],

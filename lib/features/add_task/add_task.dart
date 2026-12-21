@@ -1,3 +1,4 @@
+import  'package:first_project_usama/core/constants/app_sizes.dart';
 import 'package:first_project_usama/core/widgets/custom_text_form_field.dart';
 import 'package:first_project_usama/features/add_task/components/add_task_controller.dart';
 import 'package:flutter/material.dart';
@@ -15,9 +16,9 @@ class AddTask extends StatelessWidget {
           appBar: AppBar(title: Text('New Task')),
           body: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16.0,
-                vertical: 8,
+              padding:  EdgeInsets.symmetric(
+                horizontal: AppSizes.pw16,
+                vertical: AppSizes.ph8,
               ),
               child: Consumer<AddTaskController>(
                 builder: (context, AddTaskController controller, child) {
@@ -37,7 +38,7 @@ class AddTask extends StatelessWidget {
                           },
                           title: 'Task Name',
                         ),
-                        SizedBox(height: 10),
+                        SizedBox(height: AppSizes.h10),
                         CustomTextFormField(
                           controller: controller.descriptionController,
                           hintText:
@@ -45,14 +46,14 @@ class AddTask extends StatelessWidget {
                           maxLines: 5,
                           title: 'Task Description',
                         ),
-                        SizedBox(height: 10),
+                        SizedBox(height: AppSizes.h10),
                         Row(
                           children: [
                             Text(
                               'High Priority',
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 18,
+                                fontSize: AppSizes.sp16,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
@@ -77,7 +78,7 @@ class AddTask extends StatelessWidget {
                             foregroundColor: Color(0xffFFFCFC),
                             fixedSize: Size(
                               MediaQuery.of(context).size.width,
-                              40,
+                              AppSizes.h40,
                             ),
                           ),
                           onPressed: () async {
@@ -87,7 +88,7 @@ class AddTask extends StatelessWidget {
                             'Add Task',
                             style: TextStyle(
                               fontWeight: FontWeight.w500,
-                              fontSize: 16,
+                              fontSize: AppSizes.sp16,
                             ),
                           ),
                           icon: Icon(Icons.add),

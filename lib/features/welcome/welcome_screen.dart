@@ -1,3 +1,4 @@
+import 'package:first_project_usama/core/constants/app_sizes.dart';
 import 'package:first_project_usama/core/storage_key.dart';
 import 'package:first_project_usama/core/widgets/custom_svg_picture.dart';
 import 'package:first_project_usama/core/widgets/custom_text_form_field.dart';
@@ -37,14 +38,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   children: [
                     Image(
                       image: AssetImage('assets/Vector.png'),
-                      height: 42,
-                      width: 42,
+                      height: AppSizes.h42,
+                      width: AppSizes.w42,
                     ),
-                    SizedBox(width: 10),
+                    SizedBox(width: AppSizes.w8),
                     Text('Tasky', style: theme.textTheme.displayMedium),
                   ],
                 ),
-                SizedBox(height: 118),
+                SizedBox(height: AppSizes.ph100),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -52,28 +53,30 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       'Welcome To Tasky',
                       style: theme.textTheme.displaySmall,
                     ),
-                    SizedBox(width: 8),
+                    SizedBox(width: AppSizes.w8),
                     CustomSvgPicture.withoutColor(
                       path: "assets/waving-hand.svg",
                     ),
                   ],
                 ),
-                SizedBox(height: 8),
+                SizedBox(height: AppSizes.h8),
                 Text(
                   'Your productivity journey starts here.',
-                  style: theme.textTheme.displaySmall!.copyWith(fontSize: 16),
+                  style: theme.textTheme.displaySmall!.copyWith(
+                    fontSize: AppSizes.sp16,
+                  ),
                 ),
-                SizedBox(height: 30),
-                CustomSvgPicture.withoutColor(path: "assets/pana.svg"),
+                SizedBox(height: AppSizes.h30),
+                CustomSvgPicture.withoutColor(path: "assets/pana.svg",width: AppSizes.w200,height: AppSizes.h200,),
 
-                SizedBox(height: 24),
+                SizedBox(height: AppSizes.h24),
 
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  padding: EdgeInsets.symmetric(horizontal: AppSizes.pw16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(height: 10),
+                      SizedBox(height: AppSizes.h8),
                       CustomTextFormField(
                         controller: controller,
                         hintText: 'e.g. Sarah Khalid',
@@ -86,12 +89,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         },
                       ),
 
-                      SizedBox(height: 20),
+                      SizedBox(height: AppSizes.h24),
                       ElevatedButton(
                         onPressed: () async {
                           if (Key.currentState?.validate() ?? false) {
                             PreferencesManger().setString(
-                             StorageKey.username,
+                              StorageKey.username,
                               controller.value.text,
                             );
                             Navigator.pushReplacement(
@@ -107,7 +110,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Color(0xff15B86C),
                           foregroundColor: Color(0xffFFFCFC),
-                          fixedSize: Size(size.width, 40),
+                          fixedSize: Size(size.width, AppSizes.h40),
 
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(24),
@@ -117,7 +120,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         child: Text(
                           'Let’s Get Started',
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: AppSizes.sp16,
                             fontWeight: FontWeight.w500,
                           ),
                         ),

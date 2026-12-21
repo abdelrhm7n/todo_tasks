@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+
 
 ThemeData darkMode = ThemeData(
   scaffoldBackgroundColor: Color(0xFF181818),
@@ -16,48 +18,48 @@ ThemeData darkMode = ThemeData(
   ),
   textTheme: TextTheme(
     displayLarge: TextStyle(
-      fontSize: 32,
+      fontSize: 32.sp,
       fontWeight: FontWeight.w400,
       color: Color(0xffFFFCFC),
     ),
     displayMedium: TextStyle(
       fontWeight: FontWeight.w400,
-      fontSize: 28,
+      fontSize: 28.sp,
       color: Color(0xffFFFCFC),
     ),
     displaySmall: TextStyle(
       fontWeight: FontWeight.w400,
-      fontSize: 24,
+      fontSize: 24.sp,
       color: Color(0xffFFFCFC),
     ),
     titleSmall: TextStyle(
       color: Color(0xffC6C6C6),
-      fontSize: 14,
+      fontSize: 14.sp,
       fontWeight: FontWeight.w400,
     ),
     titleMedium: TextStyle(
       color: Color(0xffFFFCFC),
-      fontSize: 16,
+      fontSize: 16.sp,
       fontWeight: FontWeight.w400,
     ),
     // for done task
     titleLarge: TextStyle(
       color: Color(0xffA0A0A0),
-      fontSize: 16,
+      fontSize: 16.sp,
       decoration: TextDecoration.lineThrough,
       decorationColor: Color(0xffA0A0A0),
       overflow: TextOverflow.ellipsis,
       fontWeight: FontWeight.w400,
     ),
     labelLarge: TextStyle(
-      fontSize: 20,
+      fontSize: 20.sp,
       color: Color(0xffFFFCFC),
       fontWeight: FontWeight.w500,
     ),
 
-    labelMedium: TextStyle(color: Color(0xffC6C6C6), fontSize: 16),
+    labelMedium: TextStyle(color: Color(0xffC6C6C6), fontSize: 16.sp),
     labelSmall: TextStyle(
-      fontSize: 14,
+      fontSize: 14.sp,
       color: Color(0xffC6C6C6),
       fontWeight: FontWeight.w400,
     ),
@@ -79,7 +81,7 @@ ThemeData darkMode = ThemeData(
   ),
   listTileTheme: ListTileThemeData(
     titleTextStyle: TextStyle(
-      fontSize: 16,
+      fontSize: 16.sp,
       fontWeight: FontWeight.w400,
       color: Color(0xffFFFCFC),
     ),
@@ -98,7 +100,7 @@ ThemeData darkMode = ThemeData(
     color: Color(0xFF181818),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     labelTextStyle: WidgetStateProperty.all(
-      TextStyle(fontSize: 20, color: Colors.white, fontWeight: FontWeight.w400),
+      TextStyle(fontSize: 20.sp, color: Colors.white, fontWeight: FontWeight.w400),
     ),
   ),
 );

@@ -1,9 +1,5 @@
-import 'dart:convert';
-
+import 'package:first_project_usama/core/service/hive_storage_manger.dart';
 import 'package:flutter/material.dart';
-
-import '../../../core/service/preferences_manger.dart';
-import '../../../core/storage_key.dart';
 import '../../../models/task_model.dart';
 
 class AddTaskController extends ChangeNotifier {
@@ -15,21 +11,16 @@ class AddTaskController extends ChangeNotifier {
 
   void addTask(BuildContext context)async{
     if (key.currentState?.validate() ?? false) {
-      final taskJson =  PreferencesManger().getString(StorageKey.tasks);
-      List<dynamic> listTasks = [];
-      if (taskJson != null) {
-        listTasks = jsonDecode(taskJson);
-      }
+      List<TaskModel>listTasks =  HiveStorageManger().loadTasks();
+
       final model = TaskModel(
         id: listTasks.length + 1,
         taskName: newTaskController.text,
         taskDescription: descriptionController.text,
         isHighPriority: highPriority,
       );
-      final task = model.toJson();
-      listTasks.add(task);
-      final taskEncode = jsonEncode(listTasks);
-      await PreferencesManger().setString(StorageKey.tasks, taskEncode);
+      listTasks.add(model);
+      await HiveStorageManger().save(listTasks);
       Navigator.of(context).pop(true);
 
     }

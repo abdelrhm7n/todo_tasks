@@ -1,11 +1,9 @@
-import 'dart:convert';
 import 'package:first_project_usama/core/enums/task_item_actions_enum.dart';
+import 'package:first_project_usama/core/service/hive_storage_manger.dart';
 import 'package:flutter/material.dart';
 import 'package:first_project_usama/core/widgets/custom_check_box.dart';
 import 'package:first_project_usama/models/task_model.dart';
 import 'package:first_project_usama/core/widgets/custom_text_form_field.dart';
-import '../service/preferences_manger.dart';
-import '../storage_key.dart';
 
 
 class TaskItemWidget extends StatelessWidget {
@@ -182,14 +180,8 @@ class TaskItemWidget extends StatelessWidget {
                       ),
                       onPressed: () async {
                         if (key.currentState?.validate() ?? false) {
-                          final taskJson = PreferencesManger().getString(
-                            StorageKey.tasks,
-                          );
-                          List<dynamic> listTasks = [];
-                          if (taskJson != null) {
-                            listTasks = jsonDecode(taskJson);
-                          }
-                          final newModel = TaskModel(
+                          List<TaskModel> listTasks=HiveStorageManger().loadTasks();
+                        TaskModel   newModel = TaskModel(
                             id: model.id,
                             taskName: newTaskController.text,
                             taskDescription: descriptionController.text,
@@ -197,15 +189,11 @@ class TaskItemWidget extends StatelessWidget {
                             isDone: model.isDone,
                           );
                           final item = listTasks.firstWhere(
-                            (e) => e['id'] == model.id,
+                            (e) => e.id == model.id,
                           );
                           final index = listTasks.indexOf(item);
                           listTasks[index] = newModel;
-                          final taskEncode = jsonEncode(listTasks);
-                          await PreferencesManger().setString(
-                            StorageKey.tasks,
-                            taskEncode,
-                          );
+                        await HiveStorageManger().save(listTasks);
                         }
                         Navigator.of(context).pop(true);
                       },

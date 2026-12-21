@@ -1,3 +1,4 @@
+import 'package:first_project_usama/core/constants/app_sizes.dart';
 import 'package:first_project_usama/features/tasks/components/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,22 +14,22 @@ class TasksScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text('To Do App')),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding:  EdgeInsets.all(AppSizes.ph16),
         child: controller.isLoading && controller.todoTasks.isNotEmpty
             ? Center(child: CircularProgressIndicator(color: Colors.white))
             : Consumer<TasksController>(
-          builder: (context, value, child) {
+          builder: (context, valueController, child) {
             return TaskListWidget(
-              tasks: value.todoTasks,
+              tasks: valueController.todoTasks,
               onTap: (value, index) {
-                controller.doneTodoTasks(value, index);
+                controller.doneTask(value, valueController.todoTasks[index!].id);
               },
               message: 'No Tasks Found',
               onDelete: (int id) {
                 controller.deleteTask(id);
               },
               onEdit: () {
-                controller.loadTasks();
+                controller.init();
               },
             );
           },

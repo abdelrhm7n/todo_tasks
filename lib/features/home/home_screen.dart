@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:first_project_usama/core/constants/app_sizes.dart';
 import 'package:first_project_usama/features/add_task/add_task.dart';
 import 'package:first_project_usama/features/home/components/home_controller.dart';
 import 'package:first_project_usama/features/home/widget/achieved_tasks_widget.dart';
@@ -15,10 +16,10 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
     return ChangeNotifierProvider<HomeController>(
-      create: (_)=> HomeController()..init(),
+      create: (_) => HomeController()..init(),
       child: Scaffold(
         body: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: EdgeInsets.all(AppSizes.pw16),
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
@@ -29,44 +30,49 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         Selector<HomeController, String?>(
                           selector: (context, HomeController controller) =>
-                          controller.userImagePath,
+                              controller.userImagePath,
                           builder:
                               (
-                              BuildContext context,
-                              String? userImagePath,
-                              Widget? child,
+                                BuildContext context,
+                                String? userImagePath,
+                                Widget? child,
                               ) {
-                            return CircleAvatar(
-                              backgroundImage: userImagePath == null
-                                  ? AssetImage('assets/person.png')
-                                  : FileImage(File(userImagePath)),
-                              radius: 22,
-                            );
-                          },
+                                return CircleAvatar(
+                                  backgroundImage: userImagePath == null
+                                      ? AssetImage('assets/person.png')
+                                      : FileImage(File(userImagePath)),
+                                  radius: 22,
+                                );
+                              },
                         ),
-                        SizedBox(width: 8),
+                        SizedBox(width: AppSizes.w8),
                         Selector<HomeController, String?>(
                           selector: (context, HomeController controller) =>
-                          controller.username,
-                          builder: (BuildContext context, String? username, Widget? child,) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Good Evening, $username',
-                                  style: theme.textTheme.titleMedium,
-                                ),
-                                Text(
-                                  'One task at a time.One step closer.',
-                                  style: theme.textTheme.titleSmall,
-                                ),
-                              ],
-                            );
-                          },
+                              controller.username,
+                          builder:
+                              (
+                                BuildContext context,
+                                String? username,
+                                Widget? child,
+                              ) {
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Good Evening, $username',
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      'One task at a time.One step closer.',
+                                      style: theme.textTheme.titleSmall,
+                                    ),
+                                  ],
+                                );
+                              },
                         ),
                       ],
                     ),
-                    SizedBox(height: 16),
+                    SizedBox(height: AppSizes.h16),
                     Text(
                       'Yuhuu ,Your work Is ',
                       style: theme.textTheme.displayLarge!.copyWith(
@@ -79,18 +85,18 @@ class HomeScreen extends StatelessWidget {
                           'almost done !  ',
                           style: theme.textTheme.displayLarge,
                         ),
-                        SizedBox(width: 4),
+                        SizedBox(width: AppSizes.w4),
                         SvgPicture.asset("assets/waving-hand.svg"),
                       ],
                     ),
-                    SizedBox(height: 15),
+                    SizedBox(height: AppSizes.h16),
                     AchievedTasksWidget(),
-                    SizedBox(height: 15),
+                    SizedBox(height: AppSizes.h16),
                     HighPriorityTasksWidgets(),
-                    SizedBox(height: 15),
+                    SizedBox(height: AppSizes.h16),
 
                     Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: EdgeInsets.all(AppSizes.pw8),
                       child: Text(
                         'My Tasks',
                         style: theme.textTheme.labelLarge,
@@ -104,7 +110,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         floatingActionButton: SizedBox(
-          height: 44,
+          height: AppSizes.h44,
           child: Builder(
             builder: (BuildContext contextController) {
               return FloatingActionButton.extended(
@@ -121,7 +127,10 @@ class HomeScreen extends StatelessWidget {
                     contextController.read<TasksController>().init();
                   }
                 },
-                label: Text('Add To Task', style: TextStyle(fontSize: 14)),
+                label: Text(
+                  'Add To Task',
+                  style: TextStyle(fontSize: AppSizes.sp14),
+                ),
                 icon: Icon(Icons.add),
                 backgroundColor: Color(0xff15B86C),
                 foregroundColor: Color(0xffFFFCFC),

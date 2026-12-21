@@ -1,13 +1,11 @@
-import 'package:first_project_usama/features/home/components/home_controller.dart';
+import 'package:first_project_usama/core/constants/app_sizes.dart';
 import 'package:first_project_usama/features/tasks/components/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:first_project_usama/core/components/task_item_widget.dart';
 import 'package:provider/provider.dart';
 
 class SliverTaskListWidget extends StatelessWidget {
-  const SliverTaskListWidget({
-    super.key,
-  });
+  const SliverTaskListWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,24 +21,24 @@ class SliverTaskListWidget extends StatelessWidget {
                 ),
               )
             : SliverPadding(
-                padding: EdgeInsets.only(bottom: 60),
+                padding: EdgeInsets.only(bottom: AppSizes.h60),
                 sliver: SliverList.separated(
                   itemCount: controller.tasks.length,
                   itemBuilder: (context, index) {
                     return TaskItemWidget(
                       model: controller.tasks[index],
                       onTap: (bool? value) =>
-                          controller.doneTasks(value, index),
+                          controller.doneTask(value, index),
                       onDelete: (int id) {
                         controller.deleteTask(id);
                       },
                       onEdit: () {
-                        controller.loadTasks();
+                        controller.init();
                       },
                     );
                   },
                   separatorBuilder: (BuildContext context, int index) =>
-                      SizedBox(height: 8),
+                      SizedBox(height: AppSizes.h8),
                 ),
               );
       },

@@ -1,4 +1,5 @@
 import 'package:first_project_usama/core/components/task_list_widget.dart';
+import 'package:first_project_usama/core/constants/app_sizes.dart';
 import 'package:first_project_usama/features/tasks/components/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,16 +14,16 @@ class HighPriorityScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text('To Do Tasks')),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding:  EdgeInsets.all(AppSizes.ph16),
         child:
         controller.isLoading && controller.highPriorityTasks.isNotEmpty
             ? Center(child: CircularProgressIndicator(color: Colors.white))
             : Consumer<TasksController>(
-          builder: (context, value, child) {
+          builder: (context, valueController, child) {
             return TaskListWidget(
-              tasks: value.highPriorityTasks,
+              tasks: valueController.highPriorityTasks,
               onTap: (value, index) async {
-                controller.doneHighPriorityTasks(value, index);
+                controller.doneTask(value, valueController.highPriorityTasks[index!].id);
               },
               message: 'No Tasks Found',
               onDelete: (int id) {
